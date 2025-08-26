@@ -1,0 +1,109 @@
+name: "Template Avancé - Exemple"
+description: "Template de démonstration avec tous les nouveaux types de champs et fonctionnalités"
+id: "advanced-example"
+fields:
+  - key: "projectName"
+    label: "Nom du projet"
+    type: "text"
+    required: true
+    placeholder: "ex: MonProjet"
+    pattern: "^[A-Za-z][A-Za-z0-9]*$"
+    validationMessage: "Le nom doit commencer par une lettre et contenir uniquement des lettres et chiffres"
+
+  - key: "projectType"
+    label: "Type de projet"
+    type: "select"
+    options: ["Web API", "Console App", "Desktop App", "Mobile App"]
+    required: true
+
+  - key: "useDatabase"
+    label: "Utiliser une base de données"
+    type: "radio"
+    options: ["Oui", "Non"]
+    required: true
+
+  - key: "databaseType"
+    label: "Type de base de données"
+    type: "select"
+    options: ["SQL Server", "MySQL", "PostgreSQL", "MongoDB", "SQLite"]
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+
+  - key: "maxConnections"
+    label: "Nombre maximum de connexions"
+    type: "number"
+    min: 1
+    max: 1000
+    defaultValue: "10"
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+
+  - key: "features"
+    label: "Fonctionnalités à inclure"
+    type: "checkbox"
+    options: ["Authentication", "Logging", "Caching", "API Documentation", "Unit Tests"]
+
+  - key: "authorEmail"
+    label: "Email de l'auteur"
+    type: "email"
+    placeholder: "votre.email@exemple.com"
+
+  - key: "repositoryUrl"
+    label: "URL du repository"
+    type: "url"
+    placeholder: "https://github.com/user/repo"
+
+  - key: "releaseDate"
+    label: "Date de release prévue"
+    type: "date"
+
+  - key: "description"
+    label: "Description détaillée"
+    type: "multiline"
+    placeholder: "Décrivez votre projet en détail..."
+    required: true
+
+  - key: "specialRequirements"
+    label: "Exigences spéciales"
+    type: "multiline"
+    dependsOn:
+      field: "projectType"
+      value: "Web API"
+      operator: "!="
+
+prompt_template: |
+  Créer un projet {{projectType}} nommé "{{projectName}}".
+  
+  Description: {{description}}
+  
+  {% if authorEmail %}
+  Auteur: {{authorEmail}}
+  {% endif %}
+  
+  {% if repositoryUrl %}
+  Repository: {{repositoryUrl}}
+  {% endif %}
+  
+  {% if releaseDate %}
+  Date de release: {{releaseDate}}
+  {% endif %}
+  
+  {% if useDatabase == "Oui" %}
+  Configuration Base de Données:
+  - Type: {{databaseType}}
+  - Connexions max: {{maxConnections}}
+  {% endif %}
+  
+  {% if features %}
+  Fonctionnalités à implémenter:
+  {{features}}
+  {% endif %}
+  
+  {% if specialRequirements %}
+  Exigences spéciales:
+  {{specialRequirements}}
+  {% endif %}
+  
+  Générer la structure de base du projet avec les bonnes pratiques.

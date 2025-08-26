@@ -1,0 +1,130 @@
+name: "Controller complet"
+description: "Créer un Controller avec Use Cases optionnels"
+id: "controller"
+fields:
+  - key: "description"
+    label: "Description fonctionnalité"
+    type: "text"
+    required: true
+  - key: "controllerName"
+    label: "Nom du Controller"
+    type: "text"
+    required: true
+  - key: "version"
+    label: "Version API"
+    type: "select"
+    options: ["V1", "V2"]
+    required: true
+  - key: "baseRoute"
+    label: "Route de base"
+    type: "text"
+    required: true
+  - key: "needUseCases"
+    label: "Use Cases nécessaires"
+    type: "select"
+    options: ["Oui - créer nouveaux", "Non - utiliser existants"]
+    required: true
+  - key: "useCaseName1"
+    label: "Use Case 1 - Nom"
+    type: "text"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+  - key: "useCaseDesc1"
+    label: "Use Case 1 - Description"
+    type: "text"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+  - key: "domain"
+    label: "Domaine"
+    type: "text"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+  - key: "useCaseRequest1"
+    label: "Use Case 1 - Type requête"
+    type: "text"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+  - key: "useCaseReturn1"
+    label: "Use Case 1 - Type retour"
+    type: "text"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+  - key: "needRepository1"
+    label: "Use Case 1 - Repository nécessaire"
+    type: "select"
+    options: ["Oui", "Non"]
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+  - key: "existingUseCases"
+    label: "Use Cases existants utilisés"
+    type: "multiline"
+    dependsOn:
+      field: "needUseCases"
+      value: "Non - utiliser existants"
+  - key: "endpoint1Method"
+    label: "Endpoint 1 - Méthode HTTP"
+    type: "select"
+    options: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+  - key: "endpoint1Path"
+    label: "Endpoint 1 - Chemin"
+    type: "text"
+  - key: "endpoint1Desc"
+    label: "Endpoint 1 - Description"
+    type: "text"
+  - key: "endpoint1UseCase"
+    label: "Endpoint 1 - Use Case utilisé"
+    type: "text"
+  - key: "endpoint1Request"
+    label: "Endpoint 1 - Type Request"
+    type: "text"
+  - key: "endpoint1Response"
+    label: "Endpoint 1 - Type Response"
+    type: "text"
+  - key: "validationAttributes"
+    label: "Attributs de validation"
+    type: "multiline"
+  - key: "errorHandling"
+    label: "Gestion d'erreurs spécifiques"
+    type: "multiline"
+  - key: "apiModels"
+    label: "Models API nécessaires"
+    type: "multiline"
+prompt_template: |
+  Créer un Controller pour {{description}}.
+  
+  Nom: {{controllerName}}
+  Version: {{version}}
+  Route de base: {{baseRoute}}
+  
+  {% if needUseCases == "Oui - créer nouveaux" %}
+  Use Cases à créer:
+  - {{useCaseName1}}: {{useCaseDesc1}}
+    Domaine: {{domain}}
+    Type requête: {{useCaseRequest1}}
+    Type retour: {{useCaseReturn1}}
+    Repository nécessaire: {{needRepository1}}
+  {% else %}
+  Use Cases existants:
+  {{existingUseCases}}
+  {% endif %}
+  
+  Endpoints:
+  - {{endpoint1Method}} {{endpoint1Path}}: {{endpoint1Desc}}
+    Use Case: {{endpoint1UseCase}}
+    Request: {{endpoint1Request}}
+    Response: {{endpoint1Response}}
+  
+  Attributs de validation:
+  {{validationAttributes}}
+  
+  Gestion d'erreurs:
+  {{errorHandling}}
+  
+  Models API nécessaires:
+  {{apiModels}}

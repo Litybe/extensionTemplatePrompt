@@ -1,0 +1,57 @@
+name: "Repository"
+description: "Créer un Repository complet"
+id: "repository"
+fields:
+  - key: "description"
+    label: "Description entité"
+    type: "text"
+    required: true
+  - key: "repositoryName"
+    label: "Nom du Repository"
+    type: "text"
+    required: true
+  - key: "entityName"
+    label: "Entité gérée"
+    type: "text"
+    required: true
+  - key: "storageType"
+    label: "Type de stockage"
+    type: "select"
+    options: ["MongoDB", "SQL Server", "Cache", "API externe"]
+    required: true
+  - key: "collectionName"
+    label: "Collection/Table"
+    type: "text"
+    required: true
+  - key: "operations"
+    label: "Opérations nécessaires"
+    type: "multiline"
+    required: true
+  - key: "searchCriteria"
+    label: "Critères de recherche"
+    type: "multiline"
+  - key: "technicalSpecs"
+    label: "Spécificités techniques"
+    type: "multiline"
+  - key: "constraints"
+    label: "Contraintes"
+    type: "multiline"
+prompt_template: |
+  Créer un Repository pour {{description}}.
+  
+  Nom: {{repositoryName}}
+  Entité: {{entityName}}
+  Type de stockage: {{storageType}}
+  Collection/Table: {{collectionName}}
+  
+  Opérations nécessaires:
+  {{operations}}
+  
+  Critères de recherche:
+  {{searchCriteria}}
+  
+  Spécificités techniques:
+  {{technicalSpecs}}
+  
+  Contraintes:
+  {{constraints}}

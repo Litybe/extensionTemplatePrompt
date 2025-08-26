@@ -1,0 +1,24 @@
+name: "Test Simple"
+description: "Template de test pour vérifier l'affichage en live"
+id: "test-simple"
+fields:
+  - key: "nom"
+    label: "Nom"
+    type: "text"
+    required: true
+    placeholder: "Votre nom"
+  - key: "age"
+    label: "Âge"
+    type: "number"
+    required: true
+    placeholder: "Votre âge"
+  - key: "description"
+    label: "Description"
+    type: "multiline"
+    placeholder: "Description..."
+prompt_template: |
+  Bonjour {{nom}}, vous avez {{age}} ans.
+  
+  Description: {{description}}
+  
+  Ceci est un test de l'affichage en live du prompt.

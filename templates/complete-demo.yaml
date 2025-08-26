@@ -1,0 +1,353 @@
+name: "Template Complet - Démo de toutes les fonctionnalités"
+description: "Template de démonstration exhaustif avec tous les types de champs et fonctionnalités avancées"
+id: "complete-demo"
+fields:
+  # ===== CHAMPS DE BASE =====
+  - key: "projectName"
+    label: "Nom du projet"
+    type: "text"
+    required: true
+    placeholder: "ex: MonSuperProjet"
+    pattern: "^[A-Za-z][A-Za-z0-9_-]*$"
+    validationMessage: "Doit commencer par une lettre, puis lettres, chiffres, _ ou - uniquement"
+    defaultValue: "NouveauProjet"
+
+  - key: "description"
+    label: "Description du projet"
+    type: "multiline"
+    required: true
+    placeholder: "Décrivez votre projet en détail..."
+    validationMessage: "Une description est obligatoire pour documenter le projet"
+
+  # ===== CHAMPS SELECT ET RADIO =====
+  - key: "projectType"
+    label: "Type d'application"
+    type: "select"
+    options: ["Web API", "Application Console", "Application Desktop", "Application Mobile", "Microservice", "Bibliothèque"]
+    required: true
+    defaultValue: "Web API"
+
+  - key: "framework"
+    label: "Framework à utiliser"
+    type: "radio"
+    options: [".NET 8", ".NET 7", ".NET 6", ".NET Framework 4.8"]
+    required: true
+    defaultValue: ".NET 8"
+
+  # ===== CHAMPS CONDITIONNELS SIMPLES =====
+  - key: "useDatabase"
+    label: "Utiliser une base de données ?"
+    type: "radio"
+    options: ["Oui", "Non"]
+    required: true
+    defaultValue: "Non"
+
+  - key: "databaseType"
+    label: "Type de base de données"
+    type: "select"
+    options: ["SQL Server", "MySQL", "PostgreSQL", "MongoDB", "SQLite", "Oracle"]
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+    defaultValue: "SQL Server"
+
+  # ===== CHAMPS NUMÉRIQUES AVEC CONDITIONS AVANCÉES =====
+  - key: "maxConnections"
+    label: "Nombre maximum de connexions simultanées"
+    type: "number"
+    min: 1
+    max: 1000
+    step: 5
+    defaultValue: "50"
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+    validationMessage: "Entre 1 et 1000 connexions, par pas de 5"
+
+  - key: "connectionTimeout"
+    label: "Timeout de connexion (secondes)"
+    type: "number"
+    min: 5
+    max: 300
+    defaultValue: "30"
+    dependsOn:
+      field: "databaseType"
+      value: "SQL Server"
+      operator: "!="
+
+  # ===== CHAMPS CHECKBOX AVEC CONDITIONS =====
+  - key: "features"
+    label: "Fonctionnalités à inclure"
+    type: "checkbox"
+    options: ["Authentication JWT", "Logging Serilog", "Swagger/OpenAPI", "Health Checks", "Rate Limiting", "CORS", "Validation", "Caching Redis"]
+    dependsOn:
+      field: "projectType"
+      value: "Web API"
+
+  - key: "testingFrameworks"
+    label: "Frameworks de test"
+    type: "checkbox"
+    options: ["xUnit", "NUnit", "MSTest", "FluentAssertions", "Moq", "AutoFixture"]
+    dependsOn:
+      field: "projectName"
+      value: ""
+      operator: "!="
+
+  # ===== CHAMPS EMAIL ET URL =====
+  - key: "authorEmail"
+    label: "Email de l'auteur principal"
+    type: "email"
+    placeholder: "votre.email@entreprise.com"
+    pattern: "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+    validationMessage: "Format d'email valide requis"
+
+  - key: "repositoryUrl"
+    label: "URL du repository Git"
+    type: "url"
+    placeholder: "https://github.com/utilisateur/projet"
+    dependsOn:
+      field: "authorEmail"
+      value: ""
+      operator: "!="
+
+  - key: "documentationUrl"
+    label: "URL de la documentation"
+    type: "url"
+    placeholder: "https://docs.monprojet.com"
+    dependsOn:
+      field: "repositoryUrl"
+      value: ""
+      operator: "!="
+
+  # ===== CHAMPS DATE =====
+  - key: "startDate"
+    label: "Date de début du projet"
+    type: "date"
+    required: true
+
+  - key: "targetReleaseDate"
+    label: "Date de release cible"
+    type: "date"
+    dependsOn:
+      field: "startDate"
+      value: ""
+      operator: "!="
+
+  # ===== CONDITIONS AVEC OPÉRATEURS AVANCÉS =====
+  - key: "performanceLevel"
+    label: "Niveau de performance requis (1-10)"
+    type: "number"
+    min: 1
+    max: 10
+    defaultValue: "5"
+    required: true
+    validationMessage: "1=Basique, 10=Très haute performance"
+
+  - key: "cachingStrategy"
+    label: "Stratégie de cache"
+    type: "select"
+    options: ["Memory Cache", "Distributed Cache", "Redis", "Memcached", "Hybrid"]
+    dependsOn:
+      field: "performanceLevel"
+      value: "6"
+      operator: ">"
+
+  - key: "scalabilityRequirements"
+    label: "Exigences de scalabilité"
+    type: "multiline"
+    placeholder: "Décrivez les besoins en scalabilité..."
+    dependsOn:
+      field: "performanceLevel"
+      value: "7"
+      operator: ">="
+
+  # ===== CONDITIONS AVEC CONTAINS, STARTSWITH, ENDSWITH =====
+  - key: "specialNaming"
+    label: "Convention de nommage spéciale"
+    type: "text"
+    placeholder: "ex: API_MonProjet_v1"
+
+  - key: "apiVersioning"
+    label: "Gestion des versions d'API"
+    type: "select"
+    options: ["URL Path", "Query Parameter", "Header", "Media Type"]
+    dependsOn:
+      field: "specialNaming"
+      value: "API"
+      operator: "startsWith"
+
+  - key: "versionFormat"
+    label: "Format de version"
+    type: "radio"
+    options: ["v1, v2, v3...", "1.0, 1.1, 1.2...", "2023-01, 2023-02..."]
+    dependsOn:
+      field: "specialNaming"
+      value: "_v"
+      operator: "contains"
+
+  # ===== CHAMPS CONDITIONNELS COMPLEXES =====
+  - key: "deploymentTarget"
+    label: "Cible de déploiement"
+    type: "select"
+    options: ["Azure", "AWS", "Google Cloud", "On-Premise", "Docker", "Kubernetes"]
+    dependsOn:
+      field: "projectType"
+      value: "Application Console"
+      operator: "!="
+
+  - key: "azureServices"
+    label: "Services Azure à utiliser"
+    type: "checkbox"
+    options: ["App Service", "SQL Database", "Cosmos DB", "Key Vault", "Application Insights", "Service Bus"]
+    dependsOn:
+      field: "deploymentTarget"
+      value: "Azure"
+
+  - key: "awsServices"
+    label: "Services AWS à utiliser"
+    type: "checkbox"
+    options: ["EC2", "RDS", "DynamoDB", "Lambda", "API Gateway", "CloudWatch"]
+    dependsOn:
+      field: "deploymentTarget"
+      value: "AWS"
+
+  # ===== CHAMPS FINAUX =====
+  - key: "additionalNotes"
+    label: "Notes et exigences supplémentaires"
+    type: "multiline"
+    placeholder: "Tout autre détail important pour le projet..."
+
+  - key: "urgencyLevel"
+    label: "Niveau d'urgence"
+    type: "radio"
+    options: ["Faible", "Normale", "Élevée", "Critique"]
+    defaultValue: "Normale"
+
+prompt_template: |
+  # 🚀 Création du projet {{projectType}}: "{{projectName}}"
+  
+  ## 📋 Description
+  {{description}}
+  
+  ## ⚙️ Configuration technique
+  - **Framework**: {{framework}}
+  - **Type**: {{projectType}}
+  {% if startDate %}
+  - **Date de début**: {{startDate}}
+  {% endif %}
+  {% if targetReleaseDate %}
+  - **Release cible**: {{targetReleaseDate}}
+  {% endif %}
+  - **Niveau d'urgence**: {{urgencyLevel}}
+  
+  ## 👤 Informations projet
+  {% if authorEmail %}
+  - **Auteur**: {{authorEmail}}
+  {% endif %}
+  {% if repositoryUrl %}
+  - **Repository**: {{repositoryUrl}}
+  {% endif %}
+  {% if documentationUrl %}
+  - **Documentation**: {{documentationUrl}}
+  {% endif %}
+  
+  ## 🗄️ Base de données
+  {% if useDatabase == "Oui" %}
+  - **Type de BDD**: {{databaseType}}
+  - **Connexions max**: {{maxConnections}}
+  {% if connectionTimeout %}
+  - **Timeout**: {{connectionTimeout}} secondes
+  {% endif %}
+  {% else %}
+  - Aucune base de données requise
+  {% endif %}
+  
+  ## 🎯 Fonctionnalités
+  {% if features %}
+  **Fonctionnalités Web API**:
+  {{features}}
+  {% endif %}
+  
+  {% if testingFrameworks %}
+  **Frameworks de test**:
+  {{testingFrameworks}}
+  {% endif %}
+  
+  ## 🚀 Performance et Scalabilité
+  - **Niveau de performance**: {{performanceLevel}}/10
+  {% if cachingStrategy %}
+  - **Stratégie de cache**: {{cachingStrategy}}
+  {% endif %}
+  {% if scalabilityRequirements %}
+  
+  **Exigences de scalabilité**:
+  {{scalabilityRequirements}}
+  {% endif %}
+  
+  ## 📦 Déploiement
+  {% if deploymentTarget %}
+  - **Cible**: {{deploymentTarget}}
+  
+  {% if azureServices %}
+  **Services Azure**:
+  {{azureServices}}
+  {% endif %}
+  
+  {% if awsServices %}
+  **Services AWS**:
+  {{awsServices}}
+  {% endif %}
+  {% endif %}
+  
+  ## 🏷️ Versioning et Nommage
+  {% if specialNaming %}
+  - **Convention**: {{specialNaming}}
+  {% endif %}
+  {% if apiVersioning %}
+  - **Versioning API**: {{apiVersioning}}
+  {% endif %}
+  {% if versionFormat %}
+  - **Format version**: {{versionFormat}}
+  {% endif %}
+  
+  ## 📝 Notes supplémentaires
+  {% if additionalNotes %}
+  {{additionalNotes}}
+  {% endif %}
+  
+  ---
+  
+  ## 🎯 Instructions de génération
+  
+  1. **Structure du projet** : Créer la structure de base pour un {{projectType}} en {{framework}}
+  
+  2. **Configuration** : 
+  {% if useDatabase == "Oui" %}
+     - Configurer la connexion {{databaseType}}
+     - Implémenter le pattern Repository/UnitOfWork
+  {% endif %}
+  {% if features %}
+     - Intégrer les fonctionnalités : {{features}}
+  {% endif %}
+  
+  3. **Bonnes pratiques** :
+     - Architecture Clean/Hexagonale
+     - Dependency Injection
+     - Configuration par environnement
+     - Logging structuré
+  {% if testingFrameworks %}
+     - Tests unitaires avec {{testingFrameworks}}
+  {% endif %}
+  
+  4. **Déploiement** :
+  {% if deploymentTarget %}
+     - Préparer pour {{deploymentTarget}}
+  {% if azureServices %}
+     - Configurer {{azureServices}}
+  {% endif %}
+  {% if awsServices %}
+     - Configurer {{awsServices}}
+  {% endif %}
+  {% endif %}
+  
+  Générer un projet professionnel, maintenable et suivant les meilleures pratiques .NET.

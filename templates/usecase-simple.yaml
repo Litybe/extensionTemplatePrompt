@@ -1,0 +1,54 @@
+name: "Use Case simple"
+description: "Créer un Use Case avec repository existant"
+id: "usecase-simple"
+fields:
+  - key: "description"
+    label: "Description fonctionnelle"
+    type: "text"
+    required: true
+  - key: "className"
+    label: "Nom de la classe"
+    type: "text"
+    required: true
+  - key: "domain"
+    label: "Domaine"
+    type: "text"
+    required: true
+  - key: "requestType"
+    label: "Type de requête"
+    type: "text"
+    required: true
+  - key: "returnType"
+    label: "Type de retour"
+    type: "text"
+    required: true
+  - key: "repositoryName"
+    label: "Repository utilisé (existant)"
+    type: "text"
+    required: true
+  - key: "businessRules"
+    label: "Règles métier"
+    type: "multiline"
+  - key: "validations"
+    label: "Validations nécessaires"
+    type: "multiline"
+  - key: "attentionPoints"
+    label: "Points d'attention"
+    type: "multiline"
+prompt_template: |
+  Créer un Use Case simple pour {{description}}.
+  
+  Classe: {{className}}
+  Domaine: {{domain}}
+  Type de requête: {{requestType}}
+  Type de retour: {{returnType}}
+  Repository existant: {{repositoryName}}
+  
+  Règles métier:
+  {{businessRules}}
+  
+  Validations:
+  {{validations}}
+  
+  Points d'attention:
+  {{attentionPoints}}

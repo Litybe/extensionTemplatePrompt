@@ -1,0 +1,75 @@
+/* Custom Template Uploader Styles */
+.custom-template-uploader {
+  margin-bottom: 48px;
+}
+
+.custom-template-uploader .upload-area {
+  border: 2px dashed #4a5568;
+  border-radius: 12px;
+  padding: 48px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: #2d3748;
+}
+
+.custom-template-uploader .upload-area:hover {
+  border-color: #63b3ed;
+  background: #1a202c;
+}
+
+.custom-template-uploader .upload-area.dragover {
+  border-color: #63b3ed;
+  background: #1a202c;
+  transform: scale(1.02);
+}
+
+.custom-template-uploader .upload-area h3 {
+  color: #f7fafc;
+  margin: 0 0 8px 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.custom-template-uploader .upload-area p {
+  color: #a0aec0;
+  margin: 0 0 20px 0;
+  font-size: 14px;
+}
+
+.custom-template-uploader .upload-button {
+  background: #3182ce;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  font-weight: 500;
+  border: none;
+  font-size: 14px;
+  display: inline-block;
+}
+
+.custom-template-uploader .upload-button:hover {
+  background: #2c5282;
+}
+
+/* Light theme support */
+[data-theme="light"] .custom-template-uploader .upload-area {
+  background: #f7fafc;
+  border-color: #cbd5e0;
+}
+
+[data-theme="light"] .custom-template-uploader .upload-area:hover,
+[data-theme="light"] .custom-template-uploader .upload-area.dragover {
+  border-color: #63b3ed;
+  background: #edf2f7;
+}
+
+[data-theme="light"] .custom-template-uploader .upload-area h3 {
+  color: #2d3748;
+}
+
+[data-theme="light"] .custom-template-uploader .upload-area p {
+  color: #4a5568;
+}

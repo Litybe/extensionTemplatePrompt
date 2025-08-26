@@ -1,0 +1,162 @@
+name: "Use Case Complet"
+description: "Créer un Use Case avec repository optionnel"
+id: "usecase"
+fields:
+  - key: "description"
+    label: "Description fonctionnelle"
+    type: "text"
+    required: true
+    placeholder: "ex: archiver une investigation"
+
+  - key: "className"
+    label: "Nom de la classe"
+    type: "text"
+    required: true
+    placeholder: "ex: ArchiveInvestigation"
+
+  - key: "domain"
+    label: "Domaine"
+    type: "text"
+    required: true
+    placeholder: "ex: Investigations, Users, Orders"
+
+  - key: "requestType"
+    label: "Type de requête"
+    type: "text"
+    required: true
+    placeholder: "ex: ArchiveInvestigationRequest"
+
+  - key: "returnType"
+    label: "Type de retour"
+    type: "text"
+    required: true
+    placeholder: "ex: Investigation, bool, void"
+
+  - key: "needRepository"
+    label: "Repository nécessaire"
+    type: "select"
+    options: ["Oui", "Non"]
+    required: true
+
+  # Champs Repository (conditionnels)
+  - key: "repositoryName"
+    label: "Nom du Repository"
+    type: "text"
+    required: false
+    placeholder: "ex: Investigation, User, Alert"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+
+  - key: "entityName"
+    label: "Entité gérée"
+    type: "text"
+    required: false
+    placeholder: "ex: Investigation, User, Alert"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+
+  - key: "storageType"
+    label: "Type de stockage"
+    type: "select"
+    options: ["MongoDB", "SQL Server", "Cache", "API externe"]
+    required: false
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+
+  - key: "collectionName"
+    label: "Collection/Table"
+    type: "text"
+    required: false
+    placeholder: "ex: investigations, users, alerts"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+
+  - key: "operations"
+    label: "Opérations repository nécessaires"
+    type: "multiline"
+    required: false
+    placeholder: "ex: GetByIdAsync, CreateAsync, UpdateAsync, DeleteAsync"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+
+  - key: "searchCriteria"
+    label: "Critères de recherche repository"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Par UserId, Par Status, Par DateRange"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+
+  # Champs Use Case (toujours visibles)
+  - key: "businessRules"
+    label: "Règles métier spécifiques"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Seules les investigations complétées peuvent être archivées, Vérifier les droits utilisateur"
+
+  - key: "validations"
+    label: "Validations nécessaires"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Vérifier que l'investigation existe, Vérifier le statut"
+
+  - key: "attentionPoints"
+    label: "Points d'attention"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Logger toutes les actions, Publier un événement"
+
+prompt_template: |
+  Je veux créer un nouveau Use Case pour {{description}}.
+
+  **Détails :**
+  - Nom du Use Case : {{className}}UseCase
+  - Domaine : {{domain}}
+  - Type de requête : {{requestType}}
+  - Type de retour : {{returnType}}
+
+  **Repository nécessaire :** {{needRepository}}
+
+  {% if needRepository == "Oui" %}
+  **SI REPOSITORY = OUI, créer aussi le repository suivant :**
+  - Nom du Repository : {{repositoryName}}Repository
+  - Entité gérée : {{entityName}}
+  - Type de stockage : {{storageType}}
+  - Collection/Table : {{collectionName}}
+
+  **Opérations repository nécessaires :**
+  {% for operation in operations.split(',') %}
+  - {{operation.strip()}}
+  {% endfor %}
+
+  **Critères de recherche repository :**
+  {% for criteria in searchCriteria.split(',') %}
+  - {{criteria.strip()}}
+  {% endfor %}
+  {% endif %}
+
+  **Fonctionnalités Use Case attendues :**
+  {{description}}
+
+  **Règles métier spécifiques :**
+  {% for rule in businessRules.split(',') %}
+  - {{rule.strip()}}
+  {% endfor %}
+
+  **Validations nécessaires :**
+  {% for validation in validations.split(',') %}
+  - {{validation.strip()}}
+  {% endfor %}
+
+  **Points d'attention :**
+  {% for point in attentionPoints.split(',') %}
+  - {{point.strip()}}
+  {% endfor %}
+
+  Respecte l'architecture Clean et les patterns existants. {% if needRepository == "Oui" %}Crée le repository ET le use case avec leurs tests unitaires correspondants.{% else %}Crée le use case avec ses tests unitaires correspondants.{% endif %}

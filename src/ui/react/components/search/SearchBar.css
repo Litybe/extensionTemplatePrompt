@@ -1,0 +1,46 @@
+.search-bar {
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-bar__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar__input {
+  border-radius: 25px !important;
+}
+
+.search-bar__clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #a0aec0;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.search-bar__clear:hover {
+  color: #f7fafc;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Light theme support */
+[data-theme="light"] .search-bar__clear {
+  color: #4a5568;
+}
+
+[data-theme="light"] .search-bar__clear:hover {
+  color: #2d3748;
+  background: rgba(0, 0, 0, 0.1);
+}

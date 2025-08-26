@@ -1,0 +1,77 @@
+name: "Controller simple"
+description: "Créer un Controller avec Use Cases existants"
+id: "controller-simple"
+fields:
+  - key: "description"
+    label: "Description fonctionnalité"
+    type: "text"
+    required: true
+  - key: "controllerName"
+    label: "Nom du Controller"
+    type: "text"
+    required: true
+  - key: "version"
+    label: "Version API"
+    type: "select"
+    options: ["V1", "V2"]
+    required: true
+  - key: "baseRoute"
+    label: "Route de base"
+    type: "text"
+    required: true
+  - key: "existingUseCases"
+    label: "Use Cases existants utilisés"
+    type: "multiline"
+    required: true
+  - key: "endpoint1Method"
+    label: "Endpoint 1 - Méthode HTTP"
+    type: "select"
+    options: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+  - key: "endpoint1Path"
+    label: "Endpoint 1 - Chemin"
+    type: "text"
+  - key: "endpoint1Desc"
+    label: "Endpoint 1 - Description"
+    type: "text"
+  - key: "endpoint1UseCase"
+    label: "Endpoint 1 - Use Case utilisé"
+    type: "text"
+  - key: "endpoint1Request"
+    label: "Endpoint 1 - Type Request"
+    type: "text"
+  - key: "endpoint1Response"
+    label: "Endpoint 1 - Type Response"
+    type: "text"
+  - key: "validationAttributes"
+    label: "Attributs de validation"
+    type: "multiline"
+  - key: "errorHandling"
+    label: "Gestion d'erreurs spécifiques"
+    type: "multiline"
+  - key: "apiModels"
+    label: "Models API nécessaires"
+    type: "multiline"
+prompt_template: |
+  Créer un Controller simple pour {{description}}.
+  
+  Nom: {{controllerName}}
+  Version: {{version}}
+  Route de base: {{baseRoute}}
+  
+  Use Cases existants:
+  {{existingUseCases}}
+  
+  Endpoints:
+  - {{endpoint1Method}} {{endpoint1Path}}: {{endpoint1Desc}}
+    Use Case: {{endpoint1UseCase}}
+    Request: {{endpoint1Request}}
+    Response: {{endpoint1Response}}
+  
+  Attributs de validation:
+  {{validationAttributes}}
+  
+  Gestion d'erreurs:
+  {{errorHandling}}
+  
+  Models API nécessaires:
+  {{apiModels}}

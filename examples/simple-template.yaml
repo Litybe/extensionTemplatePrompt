@@ -1,0 +1,22 @@
+name: "Mon Template Simple"
+description: "Template d'exemple avec champ conditionnel"
+id: "mon-template-simple"
+fields:
+  - key: "needClass"
+    label: "Avez-vous besoin d'une classe ?"
+    type: "select"
+    options: ["Oui", "Non"]
+    required: true
+  - key: "className"
+    label: "Nom de la classe"
+    type: "text"
+    required: true
+    placeholder: "ex: UserService"
+    dependsOn:
+      field: "needClass"
+      value: "Oui"
+prompt_template: |
+  Je veux créer {{className}}.
+  {% if needClass == "Oui" %}
+  Avec une classe complète.
+  {% endif %}

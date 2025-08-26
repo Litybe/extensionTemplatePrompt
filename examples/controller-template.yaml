@@ -1,0 +1,203 @@
+name: "Controller Complet"
+description: "Créer un Controller avec Use Cases optionnels"
+id: "controller"
+fields:
+  - key: "description"
+    label: "Description fonctionnalité"
+    type: "text"
+    required: true
+    placeholder: "ex: gestion des alertes AML"
+
+  - key: "controllerName"
+    label: "Nom du Controller"
+    type: "text"
+    required: true
+    placeholder: "ex: AmlAlert, Investigation, User"
+
+  - key: "version"
+    label: "Version API"
+    type: "select"
+    options: ["V1", "V2"]
+    required: true
+
+  - key: "baseRoute"
+    label: "Route de base"
+    type: "text"
+    required: true
+    placeholder: "ex: /api/v1/aml-alerts"
+
+  - key: "needUseCases"
+    label: "Use Cases nécessaires"
+    type: "select"
+    options: ["Oui - créer nouveaux", "Non - utiliser existants"]
+    required: true
+
+  # Champs Use Cases création (conditionnels)
+  - key: "useCaseName1"
+    label: "Use Case 1 - Nom"
+    type: "text"
+    required: false
+    placeholder: "ex: GetAmlAlerts"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+
+  - key: "useCaseDesc1"
+    label: "Use Case 1 - Description"
+    type: "text"
+    required: false
+    placeholder: "ex: Récupérer les alertes AML d'un utilisateur"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+
+  - key: "domain"
+    label: "Domaine"
+    type: "text"
+    required: false
+    placeholder: "ex: Investigations, Users, Alerts"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+
+  - key: "useCaseRequest1"
+    label: "Use Case 1 - Type requête"
+    type: "text"
+    required: false
+    placeholder: "ex: GetAmlAlertsRequest"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+
+  - key: "useCaseReturn1"
+    label: "Use Case 1 - Type retour"
+    type: "text"
+    required: false
+    placeholder: "ex: List<AmlAlert>"
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+
+  - key: "needRepository1"
+    label: "Use Case 1 - Repository nécessaire"
+    type: "select"
+    options: ["Oui", "Non"]
+    required: false
+    dependsOn:
+      field: "needUseCases"
+      value: "Oui - créer nouveaux"
+
+  # Champs Use Cases existants (conditionnels)
+  - key: "existingUseCases"
+    label: "Use Cases existants utilisés"
+    type: "multiline"
+    required: false
+    placeholder: "ex: GetAmlAlertsUseCase, UpdateAmlAlertStatusUseCase"
+    dependsOn:
+      field: "needUseCases"
+      value: "Non - utiliser existants"
+
+  # Endpoints
+  - key: "endpoint1Method"
+    label: "Endpoint 1 - Méthode HTTP"
+    type: "select"
+    options: ["GET", "POST", "PUT", "DELETE", "PATCH"]
+    required: true
+
+  - key: "endpoint1Path"
+    label: "Endpoint 1 - Chemin"
+    type: "text"
+    required: true
+    placeholder: "ex: /{userId}, /{alertId}/status"
+
+  - key: "endpoint1Desc"
+    label: "Endpoint 1 - Description"
+    type: "text"
+    required: true
+    placeholder: "ex: Récupérer les alertes d'un utilisateur"
+
+  - key: "endpoint1UseCase"
+    label: "Endpoint 1 - Use Case utilisé"
+    type: "text"
+    required: true
+    placeholder: "ex: GetAmlAlertsUseCase"
+
+  - key: "endpoint1Request"
+    label: "Endpoint 1 - Type Request"
+    type: "text"
+    required: false
+    placeholder: "ex: GetAmlAlertsRequest"
+
+  - key: "endpoint1Response"
+    label: "Endpoint 1 - Type Response"
+    type: "text"
+    required: true
+    placeholder: "ex: PagedResult<AmlAlertResponse>"
+
+  # Autres champs
+  - key: "validationAttributes"
+    label: "Attributs de validation"
+    type: "multiline"
+    required: false
+    placeholder: "ex: [InvestigationHeaderValidation], [ValidateModel]"
+
+  - key: "errorHandling"
+    label: "Gestion d'erreurs spécifiques"
+    type: "multiline"
+    required: false
+    placeholder: "ex: AmlAlertNotFoundException → 404 Not Found"
+
+  - key: "apiModels"
+    label: "Models API nécessaires"
+    type: "multiline"
+    required: false
+    placeholder: "ex: GetAmlAlertsRequest, AmlAlertResponse"
+
+prompt_template: |
+  Je veux créer un nouveau Controller pour exposer {{description}}.
+
+  **Détails :**
+  - Nom du Controller : {{controllerName}}Controller
+  - Version API : {{version}}
+  - Route de base : {{baseRoute}}
+
+  **Use Cases nécessaires :** {{needUseCases}}
+
+  {% if needUseCases == "Oui - créer nouveaux" %}
+  **SI USE CASES = OUI, créer les Use Cases suivants :**
+
+  ### Use Case 1 : {{useCaseName1}}UseCase
+  - Description : {{useCaseDesc1}}
+  - Domaine : {{domain}}
+  - Type de requête : {{useCaseRequest1}}
+  - Type de retour : {{useCaseReturn1}}
+  - Repository nécessaire : {{needRepository1}}
+  {% else %}
+  **SI USE CASES = NON, Use Cases existants utilisés :**
+  {% for uc in existingUseCases.split(',') %}
+  - {{uc.strip()}}
+  {% endfor %}
+  {% endif %}
+
+  **Endpoints à créer :**
+
+  ### {{endpoint1Method}} {{endpoint1Path}}
+  - Description : {{endpoint1Desc}}
+  - Use Case utilisé : {{endpoint1UseCase}}
+  {% if endpoint1Request %}- Request : {{endpoint1Request}}{% endif %}
+  - Response : {{endpoint1Response}}
+
+  **Attributs de validation requis :**
+  {% for attr in validationAttributes.split(',') %}
+  - {{attr.strip()}}
+  {% endfor %}
+
+  **Gestion d'erreurs spécifiques :**
+  {% for error in errorHandling.split(',') %}
+  - {{error.strip()}}
+  {% endfor %}
+
+  **Models API nécessaires :**
+  {{apiModels}}
+
+  Respecte les patterns existants, utilise ApiExceptionFilterAttribute et crée {% if needUseCases == "Oui - créer nouveaux" %}les Use Cases, Controller et tests d'intégration correspondants{% else %}le Controller et tests d'intégration correspondants{% endif %}.

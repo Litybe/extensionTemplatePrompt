@@ -1,0 +1,110 @@
+name: "Repository"
+description: "Créer un Repository complet"
+id: "repository"
+fields:
+  - key: "description"
+    label: "Description entité"
+    type: "text"
+    required: true
+    placeholder: "ex: les alertes AML"
+
+  - key: "repositoryName"
+    label: "Nom du Repository"
+    type: "text"
+    required: true
+    placeholder: "ex: AmlAlert, Investigation, User"
+
+  - key: "entityName"
+    label: "Entité gérée"
+    type: "text"
+    required: true
+    placeholder: "ex: AmlAlert, Investigation, User"
+
+  - key: "storageType"
+    label: "Type de stockage"
+    type: "select"
+    options: ["MongoDB", "SQL Server", "Cache", "API externe"]
+    required: true
+
+  - key: "collectionName"
+    label: "Collection/Table"
+    type: "text"
+    required: true
+    placeholder: "Sera adapté selon le type de stockage"
+
+  - key: "operations"
+    label: "Opérations nécessaires"
+    type: "multiline"
+    required: true
+    placeholder: "Sera adapté selon le type de stockage"
+
+  - key: "searchCriteria"
+    label: "Critères de recherche"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Par UserId, Par Status, Par DateRange"
+
+  - key: "technicalSpecs"
+    label: "Spécificités techniques"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Pagination, Index, Soft Delete"
+
+  - key: "constraints"
+    label: "Contraintes"
+    type: "multiline"
+    required: false
+    placeholder: "ex: Pas de suppression physique, Audit trail"
+
+# Suggestions dynamiques selon le type de stockage
+suggestions:
+  storageType:
+    MongoDB:
+      collectionName: "users, investigations, alerts"
+      operations: "GetByIdAsync, CreateAsync, UpdateAsync, DeleteAsync, FindAsync"
+    "SQL Server":
+      collectionName: "Users, Investigations, Alerts"
+      operations: "GetByIdAsync, InsertAsync, UpdateAsync, DeleteAsync, GetAllAsync"
+    Cache:
+      collectionName: "user_cache, session_cache"
+      operations: "GetAsync, SetAsync, RemoveAsync, ExistsAsync"
+    "API externe":
+      collectionName: "/api/users, /api/investigations"
+      operations: "GetAsync, PostAsync, PutAsync, DeleteAsync"
+
+prompt_template: |
+  Je veux créer un nouveau Repository pour gérer {{description}}.
+
+  **Détails :**
+  - Nom du Repository : {{repositoryName}}Repository
+  - Entité gérée : {{entityName}}
+  - Type de stockage : {{storageType}}
+  - Collection/Table : {{collectionName}}
+
+  **Opérations nécessaires :**
+  {% for op in operations.split(',') %}
+  - {{op.strip()}}
+  {% endfor %}
+
+  {% if searchCriteria %}
+  **Critères de recherche :**
+  {% for criteria in searchCriteria.split(',') %}
+  - {{criteria.strip()}}
+  {% endfor %}
+  {% endif %}
+
+  {% if technicalSpecs %}
+  **Spécificités techniques :**
+  {% for spec in technicalSpecs.split(',') %}
+  - {{spec.strip()}}
+  {% endfor %}
+  {% endif %}
+
+  {% if constraints %}
+  **Contraintes :**
+  {% for constraint in constraints.split(',') %}
+  - {{constraint.strip()}}
+  {% endfor %}
+  {% endif %}
+
+  Respecte les patterns existants et crée l'interface dans Application et l'implémentation dans Infrastructure. Ajoute les tests correspondants.

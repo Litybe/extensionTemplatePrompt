@@ -1,0 +1,104 @@
+name: "Use Case complet"
+description: "Créer un Use Case avec repository optionnel"
+id: "usecase"
+fields:
+  - key: "description"
+    label: "Description fonctionnelle"
+    type: "text"
+    required: true
+  - key: "className"
+    label: "Nom de la classe"
+    type: "text"
+    required: true
+  - key: "domain"
+    label: "Domaine"
+    type: "text"
+    required: true
+  - key: "requestType"
+    label: "Type de requête"
+    type: "text"
+    required: true
+  - key: "returnType"
+    label: "Type de retour"
+    type: "text"
+    required: true
+  - key: "needRepository"
+    label: "Repository nécessaire"
+    type: "select"
+    options: ["Oui", "Non"]
+    required: true
+  - key: "repositoryName"
+    label: "Nom du Repository"
+    type: "text"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+  - key: "entityName"
+    label: "Entité gérée"
+    type: "text"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+  - key: "storageType"
+    label: "Type de stockage"
+    type: "select"
+    options: ["MongoDB", "SQL Server", "Cache", "API externe"]
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+  - key: "collectionName"
+    label: "Collection/Table"
+    type: "text"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+  - key: "operations"
+    label: "Opérations repository"
+    type: "multiline"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+  - key: "searchCriteria"
+    label: "Critères de recherche"
+    type: "multiline"
+    dependsOn:
+      field: "needRepository"
+      value: "Oui"
+  - key: "businessRules"
+    label: "Règles métier"
+    type: "multiline"
+  - key: "validations"
+    label: "Validations nécessaires"
+    type: "multiline"
+  - key: "attentionPoints"
+    label: "Points d'attention"
+    type: "multiline"
+prompt_template: |
+  Créer un Use Case pour {{description}}.
+  
+  Classe: {{className}}
+  Domaine: {{domain}}
+  Type de requête: {{requestType}}
+  Type de retour: {{returnType}}
+  
+  {% if needRepository == "Oui" %}
+  Repository nécessaire: {{repositoryName}}
+  Entité: {{entityName}}
+  Stockage: {{storageType}}
+  Collection/Table: {{collectionName}}
+  
+  Opérations repository:
+  {{operations}}
+  
+  Critères de recherche:
+  {{searchCriteria}}
+  {% endif %}
+  
+  Règles métier:
+  {{businessRules}}
+  
+  Validations:
+  {{validations}}
+  
+  Points d'attention:
+  {{attentionPoints}}

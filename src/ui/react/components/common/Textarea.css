@@ -1,0 +1,95 @@
+.textarea-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.textarea-label {
+  font-weight: 600;
+  color: #f7fafc;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.textarea-required {
+  color: #fc8181;
+}
+
+.textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #1a202c;
+  color: #f7fafc;
+  box-sizing: border-box;
+  font-family: inherit;
+  line-height: 1.5;
+  min-height: 120px;
+}
+
+.textarea:focus,
+.textarea--focused {
+  outline: none;
+  border-color: #63b3ed;
+  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.1);
+  background: #2d3748;
+}
+
+.textarea::placeholder {
+  color: #718096;
+}
+
+.textarea--error {
+  border-color: #fc8181;
+  box-shadow: 0 0 0 3px rgba(252, 129, 129, 0.1);
+}
+
+.textarea--disabled {
+  background: #2d3748;
+  color: #718096;
+  cursor: not-allowed;
+  resize: none;
+}
+
+.textarea-error {
+  color: #fc8181;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.textarea-help {
+  color: #a0aec0;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Light theme support */
+[data-theme="light"] .textarea {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #2d3748;
+}
+
+[data-theme="light"] .textarea:focus,
+[data-theme="light"] .textarea--focused {
+  background: #ffffff;
+  border-color: #63b3ed;
+}
+
+[data-theme="light"] .textarea::placeholder {
+  color: #4a5568;
+}
+
+[data-theme="light"] .textarea-label {
+  color: #2d3748;
+}
+
+[data-theme="light"] .textarea-help {
+  color: #4a5568;
+}

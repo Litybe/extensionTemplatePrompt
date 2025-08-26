@@ -1,0 +1,125 @@
+.preview-panel {
+  background: #2d3748;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid #4a5568;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.preview-panel__header {
+  border-bottom: 1px solid #4a5568;
+  padding-bottom: 16px;
+}
+
+.preview-panel__title {
+  color: #f7fafc;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.preview-panel__content {
+  flex: 1;
+  min-height: 200px;
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.preview-panel__text {
+  background: #1a202c;
+  border: 1px solid #4a5568;
+  border-radius: 8px;
+  padding: 20px;
+  margin: 0;
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  color: #f7fafc;
+  overflow-x: auto;
+}
+
+.preview-panel__placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: #718096;
+  text-align: center;
+  font-style: italic;
+}
+
+.preview-panel__placeholder p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.preview-panel__actions {
+  display: flex;
+  justify-content: center;
+  padding-top: 16px;
+  border-top: 1px solid #4a5568;
+}
+
+/* Custom scrollbar for preview content */
+.preview-panel__content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.preview-panel__content::-webkit-scrollbar-track {
+  background: #1a202c;
+  border-radius: 3px;
+}
+
+.preview-panel__content::-webkit-scrollbar-thumb {
+  background: #4a5568;
+  border-radius: 3px;
+}
+
+.preview-panel__content::-webkit-scrollbar-thumb:hover {
+  background: #63b3ed;
+}
+
+/* Light theme support */
+[data-theme="light"] .preview-panel {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .preview-panel__title {
+  color: #2d3748;
+}
+
+[data-theme="light"] .preview-panel__header {
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .preview-panel__text {
+  background: #f7fafc;
+  border-color: #e2e8f0;
+  color: #2d3748;
+}
+
+[data-theme="light"] .preview-panel__placeholder {
+  color: #4a5568;
+}
+
+[data-theme="light"] .preview-panel__actions {
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .preview-panel__content::-webkit-scrollbar-track {
+  background: #f7fafc;
+}
+
+[data-theme="light"] .preview-panel__content::-webkit-scrollbar-thumb {
+  background: #cbd5e0;
+}
+
+[data-theme="light"] .preview-panel__content::-webkit-scrollbar-thumb:hover {
+  background: #3182ce;
+}

@@ -1,0 +1,190 @@
+name: "Exemple avec Sections"
+description: "Template démontrant l'organisation en sections collapsibles"
+id: "sections-example"
+category: "web"
+tags: ["api", "sections", "demo"]
+sections:
+  - name: "Configuration de base"
+    description: "Informations générales du projet"
+    collapsible: false
+    collapsed: false
+    fields: ["projectName", "description", "projectType"]
+    
+  - name: "Base de données"
+    description: "Configuration de la base de données"
+    collapsible: true
+    collapsed: true
+    fields: ["useDatabase", "databaseType", "connectionString", "maxConnections"]
+    
+  - name: "Fonctionnalités avancées"
+    description: "Options et fonctionnalités supplémentaires"
+    collapsible: true
+    collapsed: true
+    fields: ["features", "performance", "caching", "logging"]
+    
+  - name: "Déploiement"
+    description: "Configuration de déploiement"
+    collapsible: true
+    collapsed: true
+    fields: ["deploymentTarget", "containerization", "monitoring"]
+
+fields:
+  # Section: Configuration de base
+  - key: "projectName"
+    label: "Nom du projet"
+    type: "text"
+    required: true
+    placeholder: "MonProjetAPI"
+    pattern: "^[A-Za-z][A-Za-z0-9_]*$"
+    
+  - key: "description"
+    label: "Description"
+    type: "multiline"
+    required: true
+    placeholder: "Description détaillée du projet..."
+    
+  - key: "projectType"
+    label: "Type de projet"
+    type: "select"
+    options: ["Web API", "Microservice", "Application Full-Stack"]
+    required: true
+    defaultValue: "Web API"
+    
+  # Section: Base de données
+  - key: "useDatabase"
+    label: "Utiliser une base de données"
+    type: "radio"
+    options: ["Oui", "Non"]
+    required: true
+    defaultValue: "Non"
+    
+  - key: "databaseType"
+    label: "Type de base de données"
+    type: "select"
+    options: ["SQL Server", "PostgreSQL", "MySQL", "MongoDB", "SQLite"]
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+      
+  - key: "connectionString"
+    label: "Chaîne de connexion"
+    type: "text"
+    placeholder: "Server=localhost;Database=MyDB;..."
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+      
+  - key: "maxConnections"
+    label: "Connexions maximum"
+    type: "number"
+    min: 1
+    max: 1000
+    defaultValue: "100"
+    dependsOn:
+      field: "useDatabase"
+      value: "Oui"
+      
+  # Section: Fonctionnalités avancées
+  - key: "features"
+    label: "Fonctionnalités à inclure"
+    type: "checkbox"
+    options: ["Authentication JWT", "Swagger/OpenAPI", "Health Checks", "Rate Limiting", "CORS", "Validation"]
+    
+  - key: "performance"
+    label: "Niveau de performance requis"
+    type: "number"
+    min: 1
+    max: 10
+    defaultValue: "5"
+    validationMessage: "1=Basique, 10=Très haute performance"
+    
+  - key: "caching"
+    label: "Stratégie de cache"
+    type: "select"
+    options: ["Aucun", "Memory Cache", "Redis", "Distributed Cache"]
+    dependsOn:
+      field: "performance"
+      value: "6"
+      operator: ">="
+      
+  - key: "logging"
+    label: "Configuration des logs"
+    type: "select"
+    options: ["Console", "Fichier", "Serilog", "Application Insights"]
+    
+  # Section: Déploiement
+  - key: "deploymentTarget"
+    label: "Cible de déploiement"
+    type: "select"
+    options: ["Local", "Azure", "AWS", "Docker", "Kubernetes"]
+    
+  - key: "containerization"
+    label: "Utiliser la containerisation"
+    type: "radio"
+    options: ["Oui", "Non"]
+    dependsOn:
+      field: "deploymentTarget"
+      value: "Local"
+      operator: "!="
+      
+  - key: "monitoring"
+    label: "Outils de monitoring"
+    type: "checkbox"
+    options: ["Application Insights", "Prometheus", "Grafana", "Health Checks"]
+    dependsOn:
+      field: "deploymentTarget"
+      value: "Local"
+      operator: "!="
+
+prompt_template: |
+  # 🚀 Projet {{projectType}}: {{projectName}}
+  
+  ## 📋 Description
+  {{description}}
+  
+  ## ⚙️ Configuration
+  
+  ### Base de données
+  {% if useDatabase == "Oui" %}
+  - **Type**: {{databaseType}}
+  - **Connexion**: {{connectionString}}
+  - **Connexions max**: {{maxConnections}}
+  {% else %}
+  - Aucune base de données
+  {% endif %}
+  
+  ### Fonctionnalités
+  {% if features %}
+  **Fonctionnalités incluses**:
+  {{features}}
+  {% endif %}
+  
+  **Performance**: {{performance}}/10
+  {% if caching %}
+  **Cache**: {{caching}}
+  {% endif %}
+  **Logging**: {{logging}}
+  
+  ### Déploiement
+  **Cible**: {{deploymentTarget}}
+  {% if containerization == "Oui" %}
+  **Containerisation**: Activée
+  {% endif %}
+  {% if monitoring %}
+  **Monitoring**: {{monitoring}}
+  {% endif %}
+  
+  ## 🎯 Instructions
+  
+  Créer un {{projectType}} moderne avec:
+  1. Architecture Clean/Hexagonale
+  2. Dependency Injection
+  3. Configuration par environnement
+  {% if useDatabase == "Oui" %}
+  4. Repository pattern avec {{databaseType}}
+  {% endif %}
+  {% if features %}
+  5. Intégration: {{features}}
+  {% endif %}
+  
+  Respecter les bonnes pratiques .NET et maintenir un code maintenable.

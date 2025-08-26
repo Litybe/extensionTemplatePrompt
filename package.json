@@ -1,0 +1,120 @@
+{
+  "name": "csharp-templates",
+  "displayName": "C# Templates Generator",
+  "description": "Extension avancée pour générer des templates C# avec interface moderne React, prévisualisation temps réel, favoris, recherche et intégration IA Cursor",
+  "version": "3.1.4",
+  "publisher": "local-dev",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Snippets",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "csharpTemplates.showTemplateSelector",
+        "title": "C# Template Generator",
+        "category": "C# Templates"
+      },
+      {
+        "command": "csharpTemplates.createUseCase",
+        "title": "Créer Use Case",
+        "category": "C# Templates"
+      },
+      {
+        "command": "csharpTemplates.createRepository",
+        "title": "Créer Repository",
+        "category": "C# Templates"
+      },
+      {
+        "command": "csharpTemplates.createController",
+        "title": "Créer Controller",
+        "category": "C# Templates"
+      },
+      {
+        "command": "csharpTemplates.fixTests",
+        "title": "Corriger Tests Unitaires",
+        "category": "C# Templates"
+      },
+      {
+        "command": "csharpTemplates.selectTemplate",
+        "title": "Sélectionner Template",
+        "category": "C# Templates"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "csharpTemplates.showTemplateSelector",
+        "key": "ctrl+shift+alt+t",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "csharpTemplates.createUseCase",
+        "key": "ctrl+shift+alt+u",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "csharpTemplates.createRepository",
+        "key": "ctrl+shift+alt+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "csharpTemplates.createController",
+        "key": "ctrl+shift+alt+c",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "csharpTemplates.showTemplateSelector",
+          "when": "true"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "csharpTemplates.showTemplateSelector",
+          "group": "navigation",
+          "when": "resourceExtname == .cs || resourceExtname == .md || resourceExtname == .txt"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "npm run build:extension && npm run build:webviews",
+    "build:extension": "tsc -p ./",
+    "build:webviews": "webpack --mode production",
+    "watch": "npm run watch:extension & npm run watch:webviews",
+    "watch:extension": "tsc -watch -p ./",
+    "watch:webviews": "webpack --mode development --watch",
+    "dev": "webpack --mode development"
+  },
+  "devDependencies": {
+    "@types/node": "^16.18.126",
+    "@types/vscode": "^1.74.0",
+    "@types/react": "^18.2.45",
+    "@types/react-dom": "^18.2.18",
+    "typescript": "^4.9.4",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "ts-loader": "^9.5.1",
+    "css-loader": "^6.8.1",
+    "style-loader": "^3.3.3"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/local/csharp-templates"
+  },
+  "keywords": ["csharp", "templates", "usecase", "repository", "controller", "react"],
+  "author": "Local Dev",
+  "license": "MIT"
+}

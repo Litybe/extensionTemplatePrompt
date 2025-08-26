@@ -1,0 +1,81 @@
+.template-form {
+  background: #2d3748;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid #4a5568;
+}
+
+.template-form__header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.template-form__title {
+  margin: 0 0 12px 0;
+  color: #f7fafc;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.template-form__description {
+  margin: 0;
+  color: #a0aec0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.template-form__form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.template-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.template-form__actions {
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 24px;
+  border-top: 1px solid #4a5568;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .template-form {
+    padding: 24px;
+  }
+  
+  .template-form__actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+  
+  .template-form__actions button {
+    width: 100%;
+  }
+}
+
+/* Light theme support */
+[data-theme="light"] .template-form {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+[data-theme="light"] .template-form__title {
+  color: #2d3748;
+}
+
+[data-theme="light"] .template-form__description {
+  color: #4a5568;
+}
+
+[data-theme="light"] .template-form__actions {
+  border-color: #e2e8f0;
+}

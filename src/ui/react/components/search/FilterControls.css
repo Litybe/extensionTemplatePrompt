@@ -1,0 +1,65 @@
+.filter-controls {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.filter-controls__category {
+  min-width: 200px;
+}
+
+.filter-controls__favorites {
+  display: flex;
+  align-items: center;
+}
+
+.filter-controls__checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  color: #f7fafc;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.filter-controls__checkbox:hover {
+  color: #63b3ed;
+}
+
+.filter-controls__checkbox input[type="checkbox"] {
+  width: auto !important;
+  margin: 0;
+  accent-color: #63b3ed;
+  transform: scale(1.1);
+}
+
+.filter-controls__checkbox-text {
+  user-select: none;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .filter-controls {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .filter-controls__category {
+    width: 100%;
+    min-width: unset;
+  }
+}
+
+/* Light theme support */
+[data-theme="light"] .filter-controls__checkbox {
+  color: #2d3748;
+}
+
+[data-theme="light"] .filter-controls__checkbox:hover {
+  color: #3182ce;
+}

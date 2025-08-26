@@ -1,0 +1,43 @@
+/* Global styles for the form app */
+.form-app {
+  min-height: 100vh;
+  background: #1a202c;
+  color: #f7fafc;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.form-app__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.form-app__form {
+  /* Form container styles are handled by TemplateForm component */
+}
+
+.form-app__preview {
+  position: sticky;
+  top: 24px;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+  .form-app__layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  
+  .form-app__preview {
+    position: static;
+    order: -1; /* Show preview above form on mobile */
+  }
+}
+
+/* Light theme support */
+[data-theme="light"] .form-app {
+  background: #ffffff;
+  color: #2d3748;
+}

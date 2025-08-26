@@ -1,0 +1,43 @@
+name: "Corriger Tests Unitaires"
+description: "Template pour corriger des erreurs de tests"
+id: "fix-tests"
+fields:
+  - key: "testFilePath"
+    label: "Fichier de test concerné"
+    type: "text"
+    required: true
+  - key: "testedClass"
+    label: "Classe testée"
+    type: "text"
+    required: true
+  - key: "errors"
+    label: "Erreurs rencontrées (copier-coller)"
+    type: "multiline"
+    required: true
+  - key: "failingTests"
+    label: "Tests qui échouent"
+    type: "multiline"
+    required: true
+  - key: "context"
+    label: "Contexte supplémentaire"
+    type: "multiline"
+  - key: "recentChanges"
+    label: "Ce qui a changé récemment"
+    type: "multiline"
+prompt_template: |
+  Corriger les tests unitaires pour {{testedClass}}.
+  
+  Fichier de test: {{testFilePath}}
+  Classe testée: {{testedClass}}
+  
+  Erreurs rencontrées:
+  {{errors}}
+  
+  Tests qui échouent:
+  {{failingTests}}
+  
+  Contexte supplémentaire:
+  {{context}}
+  
+  Changements récents:
+  {{recentChanges}}

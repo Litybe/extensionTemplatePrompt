@@ -1,0 +1,81 @@
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.radio-group__label {
+  font-weight: 600;
+  color: #f7fafc;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.radio-group__required {
+  color: #fc8181;
+}
+
+.radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.radio-group__option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.radio-group__option:hover {
+  background-color: #1a202c;
+}
+
+.radio-group__input {
+  width: auto !important;
+  margin: 0;
+  accent-color: #63b3ed;
+  transform: scale(1.1);
+}
+
+.radio-group__text {
+  color: #f7fafc;
+  font-size: 14px;
+  user-select: none;
+}
+
+.radio-group__error {
+  color: #fc8181;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.radio-group__help {
+  color: #a0aec0;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* Light theme support */
+[data-theme="light"] .radio-group__label {
+  color: #2d3748;
+}
+
+[data-theme="light"] .radio-group__option:hover {
+  background-color: #f7fafc;
+}
+
+[data-theme="light"] .radio-group__text {
+  color: #2d3748;
+}
+
+[data-theme="light"] .radio-group__help {
+  color: #4a5568;
+}
