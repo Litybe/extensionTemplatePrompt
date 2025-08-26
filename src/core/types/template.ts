@@ -12,6 +12,7 @@ export interface TemplateData {
     tags?: string[];
     lastUsed?: Date;
     useCount?: number;
+    version?: string;
 }
 
 export interface TemplateField {

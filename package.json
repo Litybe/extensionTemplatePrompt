@@ -92,29 +92,45 @@
     "watch": "npm run watch:extension & npm run watch:webviews",
     "watch:extension": "tsc -watch -p ./",
     "watch:webviews": "webpack --mode development --watch",
-    "dev": "webpack --mode development"
+    "dev": "webpack --mode development",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "devDependencies": {
+    "@testing-library/jest-dom": "^6.1.3",
+    "@testing-library/react": "^13.4.0",
+    "@types/jest": "^29.5.5",
     "@types/node": "^16.18.126",
-    "@types/vscode": "^1.74.0",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
+    "@types/vscode": "^1.74.0",
+    "css-loader": "^6.8.1",
+    "jest": "^29.7.0",
+    "style-loader": "^3.3.3",
+    "ts-jest": "^29.1.1",
+    "ts-loader": "^9.5.1",
     "typescript": "^4.9.4",
     "webpack": "^5.89.0",
-    "webpack-cli": "^5.1.4",
-    "ts-loader": "^9.5.1",
-    "css-loader": "^6.8.1",
-    "style-loader": "^3.3.3"
+    "webpack-cli": "^5.1.4"
   },
   "dependencies": {
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "reflect-metadata": "^0.2.2"
   },
   "repository": {
     "type": "git",
     "url": "https://github.com/local/csharp-templates"
   },
-  "keywords": ["csharp", "templates", "usecase", "repository", "controller", "react"],
+  "keywords": [
+    "csharp",
+    "templates",
+    "usecase",
+    "repository",
+    "controller",
+    "react"
+  ],
   "author": "Local Dev",
   "license": "MIT"
 }
