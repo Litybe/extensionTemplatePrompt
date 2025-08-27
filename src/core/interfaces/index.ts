@@ -2,6 +2,7 @@
 export * from './ITemplateRepository';
 export * from './ITemplateValidator';
 export * from './IPromptGenerator';
+export * from './IPromptFormatter';
 export * from './IWebViewManager';
 export * from './IUserPreferencesService';
 
@@ -46,6 +47,7 @@ export const SERVICE_TOKENS = {
     ITemplateRepository: 'ITemplateRepository',
     ITemplateValidator: 'ITemplateValidator', 
     IPromptGenerator: 'IPromptGenerator',
+    IPromptFormatter: 'IPromptFormatter',
     IWebViewManager: 'IWebViewManager',
     IUserPreferencesService: 'IUserPreferencesService',
     
@@ -53,6 +55,7 @@ export const SERVICE_TOKENS = {
     TemplateManagementService: 'TemplateManagementService',
     TemplateValidator: 'TemplateValidator',
     PromptGenerator: 'PromptGenerator',
+    JSONPromptFormatter: 'JSONPromptFormatter',
     
     // Use Cases
     GeneratePromptUseCase: 'GeneratePromptUseCase',

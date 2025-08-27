@@ -6,12 +6,14 @@ import { SERVICE_TOKENS } from '../interfaces';
 import { ITemplateRepository } from '../interfaces/ITemplateRepository';
 import { ITemplateValidator } from '../interfaces/ITemplateValidator';
 import { IPromptGenerator } from '../interfaces/IPromptGenerator';
+import { IPromptFormatter } from '../interfaces/IPromptFormatter';
 import { IUserPreferencesService } from '../interfaces/IUserPreferencesService';
 
 // Implementations
 import { FileTemplateRepository } from '../repositories/FileTemplateRepository';
 import { TemplateValidationService } from '../services/TemplateValidationService';
 import { PromptGenerationService } from '../services/PromptGenerationService';
+import { JSONPromptFormatter } from '../services/JSONPromptFormatter';
 import { UserPreferencesServiceImpl } from '../services/UserPreferencesServiceImpl';
 import { TemplateManagementService } from '../services/TemplateManagementService';
 
@@ -50,9 +52,15 @@ export class ServiceRegistration {
         );
 
         diContainer.register(
+            SERVICE_TOKENS.IPromptFormatter,
+            JSONPromptFormatter,
+            []
+        );
+
+        diContainer.register(
             SERVICE_TOKENS.IPromptGenerator,
             PromptGenerationService,
-            []
+            [SERVICE_TOKENS.IPromptFormatter]
         );
 
         diContainer.register(

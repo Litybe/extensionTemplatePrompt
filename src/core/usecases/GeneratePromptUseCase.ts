@@ -5,6 +5,7 @@ import { ITemplateValidator } from '../interfaces/ITemplateValidator';
 import { IPromptGenerator } from '../interfaces/IPromptGenerator';
 import { IUserPreferencesService } from '../interfaces/IUserPreferencesService';
 import { PromptGenerationOptions } from '../interfaces/IPromptGenerator';
+import { PromptFormat } from '../types';
 
 /**
  * Use case for generating prompts
@@ -37,8 +38,11 @@ export class GeneratePromptUseCase {
                 return Result.fail(`Validation failed: ${validation.errors.join(', ')}`);
             }
 
-            // 3. Generate prompt
-            const prompt = this.promptGenerator.generate(template, request.formData, request.options);
+            // 3. Generate prompt with format
+            const promptService = this.promptGenerator as any; // Type assertion for extended service
+            const prompt = promptService.generateWithFormat ? 
+                promptService.generateWithFormat(template, request.formData, request.format || PromptFormat.NORMAL, request.options) :
+                this.promptGenerator.generate(template, request.formData, request.options);
             if (!prompt || prompt.trim() === '') {
                 return Result.fail('Generated prompt is empty');
             }
@@ -97,7 +101,10 @@ export class GeneratePromptUseCase {
             }
 
             // 2. Generate prompt preview (no validation for real-time updates)
-            const prompt = this.promptGenerator.generate(template, request.formData, request.options);
+            const promptService = this.promptGenerator as any; // Type assertion for extended service
+            const prompt = promptService.generateWithFormat ? 
+                promptService.generateWithFormat(template, request.formData, request.format || PromptFormat.NORMAL, request.options) :
+                this.promptGenerator.generate(template, request.formData, request.options);
             
             return Result.ok(prompt);
 
@@ -167,6 +174,7 @@ export class GeneratePromptUseCase {
 export interface GeneratePromptRequest {
     templateId: string;
     formData: { [key: string]: string };
+    format?: PromptFormat;
     options?: PromptGenerationOptions;
     saveToHistory?: boolean;
 }
@@ -174,6 +182,7 @@ export interface GeneratePromptRequest {
 export interface PreviewPromptRequest {
     templateId: string;
     formData: { [key: string]: string };
+    format?: PromptFormat;
     options?: PromptGenerationOptions;
 }
 

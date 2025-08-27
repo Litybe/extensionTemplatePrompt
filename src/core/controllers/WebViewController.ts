@@ -4,6 +4,7 @@ import { SERVICE_TOKENS } from '../interfaces';
 import { IUserPreferencesService } from '../interfaces/IUserPreferencesService';
 import { TemplateController } from './TemplateController';
 import { TemplateData } from '../types/template';
+import { PromptFormat } from '../types';
 import { ReactHomeWebView } from '../../ui/webviews/reactHomeWebView';
 import { ReactFormWebView } from '../../ui/webviews/reactFormWebView';
 import { ManageTemplatesUseCase } from '../usecases/ManageTemplatesUseCase';
@@ -287,8 +288,8 @@ export class WebViewController {
         this.userPreferencesService.addToHistory(templateId, templateName, prompt, formData);
     }
 
-    private async handleSubmitForm(template: TemplateData, formData: { [key: string]: string }): Promise<void> {
-        await this.templateController.handleSubmitForm(template.id, formData);
+    private async handleSubmitForm(template: TemplateData, formData: { [key: string]: string }, format?: PromptFormat): Promise<void> {
+        await this.templateController.handleSubmitForm(template.id, formData, format);
     }
 
     private async handleGoBack(): Promise<void> {

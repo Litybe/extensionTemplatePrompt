@@ -199,6 +199,19 @@ export class ReactHomeWebView {
                 this.onDeleteHistoryItem(deleteHistoryMessage.historyId);
                 break;
 
+            case 'refreshData':
+                // Recharger et envoyer les données mises à jour
+                this.promptHistory = this.getPromptHistory();
+                this.panel.webview.postMessage({
+                    command: 'updateData',
+                    data: {
+                        templates: this.templates,
+                        userPreferences: this.userPreferences,
+                        promptHistory: this.promptHistory
+                    }
+                });
+                break;
+
             case 'generateCode':
 
                 const generateMessage = message as any;

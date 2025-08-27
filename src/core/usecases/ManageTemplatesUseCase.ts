@@ -3,7 +3,7 @@ import { Result, SERVICE_TOKENS } from '../interfaces';
 import { ITemplateRepository } from '../interfaces/ITemplateRepository';
 import { IUserPreferencesService } from '../interfaces/IUserPreferencesService';
 import { TemplateData } from '../types/template';
-import { TemplateSearchCriteria } from '../repositories/FileTemplateRepository';
+import { TemplateSearchCriteria, TemplateStatistics } from '../types/template';
 
 /**
  * Use case for managing templates
@@ -367,15 +367,4 @@ export interface TemplateFilters {
     favoriteOnly?: boolean;
 }
 
-export interface TemplateStatistics {
-    totalTemplates: number;
-    defaultTemplates: number;
-    customTemplates: number;
-    categories: string[];
-    tags: string[];
-    lastUpdated: Date;
-    favoriteCount: number;
-    recentCount: number;
-    historyCount: number;
-    mostUsedTemplateId?: string;
-}
+// Note: TemplateStatistics is now imported from types/template.ts
