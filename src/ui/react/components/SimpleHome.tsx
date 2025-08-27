@@ -159,6 +159,11 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
   const handleBackToHome = () => {
     setCurrentView('home');
     setSelectedTemplate(null);
+    
+    // Demander une mise à jour des données quand on revient à l'accueil
+    postMessage({
+      command: 'refreshData'
+    });
     setTestMessage('Back to home');
   };
 
@@ -438,6 +443,9 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
   // État pour les valeurs du formulaire
   const [formValues, setFormValues] = useState<Record<string, any>>({});
   
+  // État pour le format du prompt
+  const [promptFormat, setPromptFormat] = useState<'normal' | 'json'>('normal');
+  
   // État pour les notifications
   const [notification, setNotification] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
@@ -637,7 +645,7 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
   };
 
   // Fonction centralisée pour générer le prompt (utilisée pour l'aperçu ET la génération finale)
-  const generatePrompt = (forPreview = false) => {
+  const generatePrompt = (forPreview = false, format = promptFormat) => {
     if (!selectedTemplate || !selectedTemplate.promptTemplate) {
       return '';
     }
@@ -731,7 +739,42 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
       .replace(/^\n+|\n+$/g, '') // Supprimer lignes vides début/fin
       .replace(/\n{3,}/g, '\n\n'); // Max 2 lignes vides consécutives
     
+    // 5. Formater selon le format demandé
+    if (format === 'json') {
+      return formatAsJSON(prompt);
+    }
+    
     return prompt;
+  };
+
+  // Fonction pour formater en JSON
+  const formatAsJSON = (prompt: string) => {
+    // Extraire les informations pertinentes du formData (exclure les champs vides et studentMode)
+    const formattedData: { [key: string]: string } = {};
+    
+    Object.entries(formValues).forEach(([key, value]) => {
+      if (value && String(value).trim() !== '' && String(value) !== 'false' && key !== 'studentMode') {
+        formattedData[key] = String(value);
+      }
+    });
+
+    // Construire l'objet JSON structuré
+    const jsonOutput = {
+      template: {
+        id: selectedTemplate?.id || '',
+        name: selectedTemplate?.name || '',
+        description: selectedTemplate?.description || ''
+      },
+      input_data: formattedData,
+      generated_prompt: prompt,
+      metadata: {
+        student_mode: formValues.studentMode === 'true',
+        generated_at: new Date().toISOString(),
+        word_count: prompt.split(/\s+/).length
+      }
+    };
+
+    return JSON.stringify(jsonOutput, null, 2);
   };
 
   // Fonction pour générer le prompt final (copie + historique)
@@ -752,7 +795,7 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
     }
 
     // Utiliser la fonction centralisée pour générer le prompt
-    const prompt = generatePrompt(false);
+    const prompt = generatePrompt(false, promptFormat);
 
     if (!prompt.trim()) {
       alert('Le prompt généré est vide');
@@ -760,11 +803,12 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
     }
 
     // Copier dans le presse-papier
+    const formatMessage = promptFormat === 'json' ? ' (Format JSON)' : '';
     navigator.clipboard.writeText(prompt).then(() => {
-      setTestMessage('✅ Prompt copié dans le presse-papier et ajouté à l\'historique !');
+      setTestMessage(`✅ Prompt copié dans le presse-papier et ajouté à l'historique !${formatMessage}`);
     }).catch(() => {
       // Fallback si clipboard ne fonctionne pas
-      setTestMessage('✅ Prompt généré ! (Impossible de copier automatiquement)');
+      setTestMessage(`✅ Prompt généré !${formatMessage} (Impossible de copier automatiquement)`);
     });
     
     // Ajouter à l'historique via le backend
@@ -777,11 +821,20 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
       formData: formValues,
       historyId
     });
+
+    // Mise à jour immédiate de l'historique local pour un feedback instantané
+    const newHistoryItem: PromptHistory = {
+      id: historyId,
+      templateName: selectedTemplate.name,
+      prompt: prompt,
+      timestamp: new Date().toISOString()
+    };
+    
+    setLocalPromptHistory(prev => [newHistoryItem, ...prev]);
     
     // Retourner à la page d'accueil après 2 secondes
     setTimeout(() => {
-      setCurrentView('home');
-      setSelectedTemplate(null);
+      handleBackToHome();
     }, 2000);
   };
 
@@ -931,15 +984,38 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
             position: 'sticky',
             top: '24px'
            }}>
-             <h3 style={{
-               color: '#63b3ed',
-               marginBottom: '16px',
-              fontSize: '1.5rem',
-              fontWeight: '600',
-              textAlign: 'center'
+             <div style={{
+               display: 'flex',
+               justifyContent: 'space-between',
+               alignItems: 'center',
+               marginBottom: '16px'
              }}>
-              📝 Aperçu du Prompt
-             </h3>
+               <h3 style={{
+                 color: '#63b3ed',
+                 margin: 0,
+                 fontSize: '1.5rem',
+                 fontWeight: '600'
+               }}>
+                 📝 Aperçu du Prompt
+               </h3>
+               
+               <select
+                 value={promptFormat}
+                 onChange={(e) => setPromptFormat(e.target.value as 'normal' | 'json')}
+                 style={{
+                   padding: '8px 12px',
+                   borderRadius: '6px',
+                   border: '1px solid #4a5568',
+                   background: '#1a202c',
+                   color: '#f7fafc',
+                   fontSize: '14px',
+                   minWidth: '140px'
+                 }}
+               >
+                 <option value="normal">Format normal</option>
+                 <option value="json">Format JSON</option>
+               </select>
+             </div>
              
              <div style={{
                background: '#2d3748',
@@ -955,7 +1031,7 @@ const SimpleHome: React.FC<SimpleHomeProps> = ({
               maxHeight: '400px',
                overflow: 'auto'
              }}>
-              {generatePrompt(true) || 'Commencez à remplir les champs pour voir l\'aperçu du prompt...'}
+              {generatePrompt(true, promptFormat) || 'Commencez à remplir les champs pour voir l\'aperçu du prompt...'}
              </div>
              
              <div style={{

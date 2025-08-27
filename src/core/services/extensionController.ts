@@ -3,11 +3,15 @@ import { TemplateService } from './templateService';
 import { UserPreferencesService } from './userPreferencesService';
 import { ReactHomeWebView } from '../../ui/webviews/reactHomeWebView';
 import { ReactFormWebView } from '../../ui/webviews/reactFormWebView';
+import { TemplateController } from '../controllers/TemplateController';
+import { ServiceRegistration } from '../di/ServiceRegistration';
+import { PromptFormat } from '../types';
 
 export class ExtensionController {
     private context: vscode.ExtensionContext;
     private templateService: TemplateService;
     private userPreferencesService: UserPreferencesService;
+    private templateController: TemplateController;
     private homeWebView: ReactHomeWebView | null = null;
     private formWebView: ReactFormWebView | null = null;
 
@@ -15,6 +19,11 @@ export class ExtensionController {
         this.context = context;
         this.templateService = new TemplateService(context);
         this.userPreferencesService = new UserPreferencesService(context);
+        
+        // Initialize DI container and get the new controller
+        ServiceRegistration.registerServices(context);
+        this.templateController = ServiceRegistration.getService<TemplateController>('TemplateController');
+        
         this.registerCommands(context);
     }
 
@@ -184,7 +193,7 @@ export class ExtensionController {
     /**
      * Gère la soumission du formulaire
      */
-    private async handleSubmitForm(template: any, formData: { [key: string]: string }): Promise<void> {
+    private async handleSubmitForm(template: any, formData: { [key: string]: string }, format: PromptFormat = PromptFormat.NORMAL): Promise<void> {
         try {
             // Valider les données du formulaire
             const validation = this.templateService.validateFormData(template, formData);
@@ -193,29 +202,8 @@ export class ExtensionController {
                 return;
             }
 
-            // Générer le prompt
-            const prompt = this.templateService.generatePrompt(template, formData);
-
-            // Ajouter aux templates récents
-            this.userPreferencesService.addToRecent(template.id);
-
-            // Ajouter à l'historique
-            this.userPreferencesService.addToHistory(template.id, template.name, prompt, formData);
-
-            // Afficher le prompt dans une nouvelle fenêtre d'édition
-            const document = await vscode.workspace.openTextDocument({
-                content: prompt,
-                language: 'markdown'
-            });
-            
-            await vscode.window.showTextDocument(document);
-            
-            // Copier aussi dans le presse-papier pour faciliter l'utilisation
-            await vscode.env.clipboard.writeText(prompt);
-            
-            vscode.window.showInformationMessage(
-                '✅ Prompt généré avec succès ! Il est affiché dans un nouvel onglet et copié dans le presse-papier.'
-            );
+            // Utiliser le nouveau TemplateController pour gérer la soumission avec format
+            await this.templateController.handleSubmitForm(template.id, formData, format);
 
         } catch (error) {
 
@@ -291,10 +279,11 @@ export class ExtensionController {
             // Ajouter le prompt à l'historique
             this.userPreferencesService.addToHistory(templateId, templateName, prompt, formData);
             
-            // Mettre à jour la page d'accueil si elle est ouverte
-            if (this.homeWebView && this.homeWebView.isVisible()) {
+            // Mettre à jour TOUTES les webviews ouvertes (pas seulement la homeWebView traditionnelle)
+            if (this.homeWebView) {
                 const templates = this.templateService.getAllTemplates();
                 const userPreferences = this.userPreferencesService.getPreferences();
+                // Toujours mettre à jour, même si pas visible (cas de SimpleHome.tsx React)
                 this.homeWebView.updateTemplates(templates, userPreferences);
             }
             

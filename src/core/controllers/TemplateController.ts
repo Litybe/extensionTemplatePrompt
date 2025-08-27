@@ -3,6 +3,7 @@ import { Injectable, Inject } from '../di/DIContainer';
 import { SERVICE_TOKENS, Result } from '../interfaces';
 import { GeneratePromptUseCase, GeneratePromptRequest } from '../usecases/GeneratePromptUseCase';
 import { ManageTemplatesUseCase } from '../usecases/ManageTemplatesUseCase';
+import { PromptFormat } from '../types';
 
 /**
  * Controller for template-related operations
@@ -18,11 +19,12 @@ export class TemplateController {
     /**
      * Handle form submission for prompt generation
      */
-    async handleSubmitForm(templateId: string, formData: { [key: string]: string }): Promise<void> {
+    async handleSubmitForm(templateId: string, formData: { [key: string]: string }, format: PromptFormat = PromptFormat.NORMAL): Promise<void> {
         try {
             const request: GeneratePromptRequest = {
                 templateId,
                 formData,
+                format,
                 saveToHistory: true
             };
 
@@ -38,7 +40,7 @@ export class TemplateController {
             // Display the prompt in a new document
             const document = await vscode.workspace.openTextDocument({
                 content: response.prompt,
-                language: 'markdown'
+                language: format === PromptFormat.JSON ? 'json' : 'markdown'
             });
             
             await vscode.window.showTextDocument(document);
@@ -50,8 +52,9 @@ export class TemplateController {
             const wordCount = response.metadata.wordCount;
             const hasStudentMode = response.metadata.hasStudentMode ? ' (Mode étudiant activé)' : '';
             
+            const formatMessage = format === PromptFormat.JSON ? ' (Format JSON)' : '';
             vscode.window.showInformationMessage(
-                `✅ Prompt généré avec succès ! (${wordCount} mots)${hasStudentMode}\n` +
+                `✅ Prompt généré avec succès ! (${wordCount} mots)${hasStudentMode}${formatMessage}\n` +
                 `Il est affiché dans un nouvel onglet et copié dans le presse-papier.`
             );
 
@@ -64,11 +67,12 @@ export class TemplateController {
     /**
      * Handle real-time preview updates
      */
-    async handlePreviewUpdate(templateId: string, formData: { [key: string]: string }): Promise<string> {
+    async handlePreviewUpdate(templateId: string, formData: { [key: string]: string }, format: PromptFormat = PromptFormat.NORMAL): Promise<string> {
         try {
             const result = await this.generatePromptUseCase.preview({
                 templateId,
-                formData
+                formData,
+                format
             });
 
             if (result.isFailure) {

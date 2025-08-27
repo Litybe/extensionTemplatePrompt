@@ -82,3 +82,25 @@ export interface PromptHistory {
     timestamp: Date;
     isFavorite?: boolean;
 }
+
+export interface TemplateSearchCriteria {
+    name?: string;
+    category?: string;
+    tags?: string[];
+    isCustom?: boolean;
+    favoriteOnly?: boolean;
+    favoriteTemplateIds?: string[];
+}
+
+export interface TemplateStatistics {
+    totalTemplates: number;
+    defaultTemplates: number;
+    customTemplates: number;
+    categories: string[];
+    tags: string[];
+    lastUpdated: Date;
+    favoriteCount?: number;
+    recentCount?: number;
+    historyCount?: number;
+    mostUsedTemplateId?: string;
+}

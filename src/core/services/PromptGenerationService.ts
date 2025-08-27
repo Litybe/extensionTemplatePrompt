@@ -1,7 +1,9 @@
-import { Injectable } from '../di/DIContainer';
+import { Injectable, Inject } from '../di/DIContainer';
 import { IPromptGenerator, PromptGenerationOptions } from '../interfaces/IPromptGenerator';
+import { IPromptFormatter } from '../interfaces/IPromptFormatter';
 import { SERVICE_TOKENS } from '../interfaces';
 import { TemplateData } from '../types/template';
+import { PromptFormat } from '../types';
 
 /**
  * Service responsible for prompt generation operations only
@@ -9,6 +11,10 @@ import { TemplateData } from '../types/template';
  */
 @Injectable(SERVICE_TOKENS.PromptGenerator)
 export class PromptGenerationService implements IPromptGenerator {
+
+    constructor(
+        @Inject(SERVICE_TOKENS.IPromptFormatter) private promptFormatter: IPromptFormatter
+    ) {}
 
     /**
      * Generate prompt from template and form data
@@ -35,6 +41,22 @@ export class PromptGenerationService implements IPromptGenerator {
         }
 
         return prompt.trim();
+    }
+
+    /**
+     * Generate prompt with specific format
+     */
+    generateWithFormat(
+        template: TemplateData, 
+        formData: { [key: string]: string }, 
+        format: PromptFormat = PromptFormat.NORMAL, 
+        options?: PromptGenerationOptions
+    ): string {
+        // Generate base prompt
+        const basePrompt = this.generate(template, formData, options);
+        
+        // Format according to requested format
+        return this.promptFormatter.format(basePrompt, template, formData, format);
     }
 
     /**
@@ -184,7 +206,7 @@ ${prompt}
         if (boolMatch) {
             const variable = boolMatch[1];
             const value = formData[variable];
-            return value && value !== 'false' && value !== '0' && value !== '';
+            return Boolean(value && String(value) !== 'false' && String(value) !== '0' && String(value) !== '');
         }
 
         // Negation: !variable
@@ -192,7 +214,7 @@ ${prompt}
         if (notMatch) {
             const variable = notMatch[1];
             const value = formData[variable];
-            return !value || value === 'false' || value === '0' || value === '';
+            return !value || String(value) === 'false' || String(value) === '0' || String(value) === '';
         }
 
         return false;

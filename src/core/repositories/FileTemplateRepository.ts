@@ -2,7 +2,7 @@ import * as vscode from 'vscode';
 import { Injectable } from '../di/DIContainer';
 import { ITemplateRepository } from '../interfaces/ITemplateRepository';
 import { SERVICE_TOKENS } from '../interfaces';
-import { TemplateData } from '../types/template';
+import { TemplateData, TemplateSearchCriteria, TemplateStatistics } from '../types/template';
 import { TemplateLoader } from '../../templates/loader/templateLoader';
 
 /**
@@ -196,26 +196,4 @@ export class FileTemplateRepository implements ITemplateRepository {
     }
 }
 
-/**
- * Template search criteria
- */
-export interface TemplateSearchCriteria {
-    name?: string;
-    category?: string;
-    tags?: string[];
-    isCustom?: boolean;
-    favoriteOnly?: boolean;
-    favoriteTemplateIds?: string[];
-}
 
-/**
- * Template statistics
- */
-export interface TemplateStatistics {
-    totalTemplates: number;
-    defaultTemplates: number;
-    customTemplates: number;
-    categories: string[];
-    tags: string[];
-    lastUpdated: Date;
-}

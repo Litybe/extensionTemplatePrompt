@@ -1,4 +1,4 @@
-import { TemplateData } from '../types/template';
+import { TemplateData, TemplateSearchCriteria, TemplateStatistics } from '../types/template';
 
 /**
  * Interface for template repository operations
@@ -48,4 +48,14 @@ export interface ITemplateRepository {
      * Reload templates from storage
      */
     reload(): Promise<void>;
+
+    /**
+     * Search templates by criteria
+     */
+    search(criteria: TemplateSearchCriteria): Promise<TemplateData[]>;
+
+    /**
+     * Get template statistics
+     */
+    getStatistics(): Promise<TemplateStatistics>;
 }
